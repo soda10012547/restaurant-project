@@ -1,0 +1,8 @@
+flask
+flask_sqlalchemy
+flask_bcrypt
+flask_migrate
+flask_login
+werkzeug
+sqlalchemy
+pillow

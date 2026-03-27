@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  body { background-color: #EDEBDD; font-family: "Segoe UI", sans-serif; }
+  .dashboard-wrapper { display: flex; min-height: 100vh; }
+  .sidebar { width: 240px; background: #1B1717; color: #fff; padding: 20px; border-radius: 0 20px 20px 0; }
+  .sidebar h3 { font-size: 1.3rem; margin-bottom: 25px; text-align: center; font-weight: bold; }
+  .sidebar a { display: block; padding: 12px 16px; color: #EDEBDD; border-radius: 8px; text-decoration: none; margin-bottom: 8px; transition: background 0.2s; }
+  .sidebar a.active, .sidebar a:hover { background: #810100; color: #fff; }
+  .main-content { flex-grow: 1; padding: 25px; }
+  .dashboard-header { background: linear-gradient(135deg, #810100, #630000); color: #fff; padding: 20px; border-radius: 16px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 6px 15px rgba(0,0,0,0.25); }
+  .info-card { background: #fff; border-radius: 14px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s; }
+  .info-card:hover { transform: translateY(-5px); }
+  .info-card h3 { color: #810100; font-weight: 700; }
+  .table { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+  .table thead { background: #810100; color: #fff; }
+  .table tbody tr:hover { background-color: #f9f6f3; }
+  .btn { border-radius: 10px; font-weight: 500; border: none; transition: transform 0.15s, background 0.2s; padding: 6px 14px; color: #fff !important; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-add { background: linear-gradient(135deg, #810100, #630000); }
+  .btn-edit { background: #1B1717; }
+  .btn-delete { background: #630000; }
+  .btn-confirm { background: #810100; }
+  .btn-cancel { background: #777; }
+  .badge { padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; color: #fff; }
+  .scroll-box { max-height: 450px; overflow-y: auto; border: 1px solid #ddd; border-radius: 10px; padding: 8px; background: #fff; }
+  .table-light th { background: #f8f9fa; color: #333; }
+</style>
+
+<div class="dashboard-wrapper">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h3>Admin Panel</h3>
+  <a href="{{ url_for('admin_dashboard') }}" class="active">Dashboard</a>
+  <a href="{{ url_for('room_management') }}" class="active">จัดการห้อง</a>
+  <a href="{{ url_for('promotion_management') }}" class="active">จัดการโปรโมชั่น</a>
+  <a href="{{ url_for('reservation_management') }}" class="active">จัดการจอง</a>
+  <a href="{{ url_for('history_management') }}" class="active">ประวัติการจอง</a>
+  <a href="{{ url_for('admin_logout') }}">Logout</a>
+</div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+<!-- 🔔 แจ้งเตือน -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="flash-container" style="max-width: 700px; margin: 20px auto; text-align: center; z-index: 9999;">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} shadow fade show" role="alert"
+             style="transition: opacity 0.5s ease; border-radius: 12px; font-weight: 500;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+    <script>
+      setTimeout(() => {
+        document.querySelectorAll('#flash-container .alert').forEach(alert => {
+          alert.style.opacity = '0';
+          setTimeout(() => alert.remove(), 500);
+        });
+      }, 5000);
+    </script>
+  {% endif %}
+{% endwith %}
+
+    <div class="dashboard-header">
+      <h2>แผงควบคุมผู้ดูแลระบบ</h2>
+    </div>
+
+    {% block main %}
+    {% endblock main %}
+
+  </div>
+</div>
+
+<script>
+  // toggleRooms (ใช้กับส่วนเลือกห้องในโปรโมชั่น)
+  function toggleRooms(id) {
+    let list = document.querySelectorAll(`#room-list-${id} .room-item`);
+    if (list.length === 0) list = document.querySelectorAll(`#room-list-add .room-item`);
+    let hidden = Array.from(list).filter(i => i.style.display === "none");
+    if (hidden.length > 0) {
+      hidden.slice(0, 5).forEach(i => i.style.display = "block");
+    } else {
+      list.forEach(i => i.style.display = "none");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // เปิด 5 ห้องแรกของแต่ละ list
+    document.querySelectorAll(".room-list").forEach(list => {
+      let items = list.querySelectorAll(".room-item");
+      items.forEach((i, idx) => {
+        if (idx < 5) i.style.display = "block";
+      });
+    });
+
+    // ระบบเลือกทั้งหมดของประวัติการจอง
+    const selectAllHistory = document.getElementById('select-all-history');
+    if (selectAllHistory) {
+      selectAllHistory.addEventListener('change', function() {
+        document.querySelectorAll("input[name='reserv_ids'][form='admin-history-delete-form']").forEach(cb => {
+          cb.checked = this.checked;
+        });
+      });
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "admin/dashboard.html" %}
+{% block main %}
+ <!-- ================== จัดการการจอง (ปัจจุบัน) ================== -->
+    <h3 class="mt-4">จัดการการจอง (ปัจจุบัน)</h3>
+    <div class="mb-3">
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>ผู้ใช้</th>
+            <th>เบอร์โทร</th>
+            <th>วันที่</th>
+            <th>เวลา</th>
+            <th>ผู้ใหญ่</th>
+            <th>เด็ก</th>
+            <th>รวม</th>
+            <th>โน้ต</th>
+            <th>ห้อง</th>
+            <th>สถานะ</th>
+            <th>การจัดการ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reserv in reservations %}
+            {% if reserv.status in ['Pending', 'Confirmed'] %}
+              <tr>
+                <td>{{ reserv.user.fullname if reserv.user else '-' }}</td>
+                <td>{{ reserv.user.mobile if reserv.user and reserv.user.mobile else '-' }}</td>
+                <td>{{ reserv.date_reserv or '-' }}</td>
+                <td>{{ reserv.time_reserv or '-' }}</td>
+                <td>{{ reserv.adults or 0 }}</td>
+                <td>{{ reserv.children or 0 }}</td>
+                <td>{{ (reserv.adults or 0) + (reserv.children or 0) }}</td>
+                <td>{{ reserv.note or '-' }}</td>
+                <td>{{ reserv.room.name if reserv.room else '-' }}</td>
+                <td>
+                  {% if reserv.status == 'Confirmed' %}
+                    <span class="badge bg-success">ยืนยันแล้ว</span>
+                  {% else %}
+                    <span class="badge bg-secondary">รอดำเนินการ</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if reserv.status != 'Confirmed' %}
+                    <form action="{{ url_for('confirm_reservation', reserv_id=reserv.id) }}" method="POST" style="display:inline;">
+                      <button type="submit" class="btn btn-confirm btn-sm">ยืนยัน</button>
+                    </form>
+                  {% endif %}
+                  <form action="{{ url_for('cancel_reservation', reserv_id=reserv.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-cancel btn-sm">ยกเลิก</button>
+                  </form>
+                </td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+{% endblock main %}

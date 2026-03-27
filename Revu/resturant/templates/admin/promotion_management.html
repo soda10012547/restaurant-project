@@ -1,0 +1,75 @@
+{% extends "admin/dashboard.html" %}
+{% block main %}
+    <!-- ----------------- Promotion Management ----------------- -->
+    <h3 class="mt-4">จัดการโปรโมชั่น</h3>
+    <form action="{{ url_for('add_promotion') }}" method="POST" class="mb-3 row g-2">
+      <div class="col"><input type="text" name="title" class="form-control" placeholder="ชื่อโปรโมชั่น" required></div>
+      <div class="col"><input type="text" name="description" class="form-control" placeholder="รายละเอียดโปรโมชั่น"></div>
+      <div class="col"><input type="number" name="discount" class="form-control" placeholder="ส่วนลด (%)" required></div>
+      <div class="col"><input type="date" name="start_date" class="form-control"></div>
+      <div class="col"><input type="number" name="days" class="form-control" placeholder="จำนวนวันโปรโมชั่น"></div>
+      <div class="col"><input type="checkbox" name="active"> Active</div>
+
+      <div class="col">
+        <label>เลือกห้องที่โปรโมชั่นใช้ได้</label>
+        <div id="room-list-add" class="room-list">
+          {% for room in rooms %}
+            <div class="form-check room-item" style="display: none;">
+              <input type="checkbox" name="rooms" value="{{ room.id }}" class="form-check-input">
+              <label class="form-check-label">{{ room.name }}</label>
+            </div>
+          {% endfor %}
+        </div>
+        <button type="button" class="btn btn-edit btn-sm mt-2" onclick="toggleRooms('add')">ดูเพิ่ม</button>
+      </div>
+
+      <div class="col"><button type="submit" class="btn btn-add">เพิ่มโปรโมชั่น</button></div>
+    </form>
+
+    <table class="table table-bordered mb-4">
+      <thead>
+        <tr>
+          <th>ชื่อโปรโมชั่น</th>
+          <th>รายละเอียด</th>
+          <th>ส่วนลด</th>
+          <th>วันที่เริ่ม</th>
+          <th>จำนวนวัน</th>
+          <th>สถานะ</th>
+          <th>ห้องที่ใช้โปรโมชั่น</th>
+          <th>การจัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for promo in promotions %}
+        <tr>
+          <form action="{{ url_for('edit_promotion', promo_id=promo.id) }}" method="POST">
+            <td><input type="text" name="title" value="{{ promo.title }}" class="form-control"></td>
+            <td><input type="text" name="description" value="{{ promo.description }}" class="form-control"></td>
+            <td><input type="number" name="discount" value="{{ promo.discount }}" class="form-control"></td>
+            <td><input type="date" name="start_date" value="{{ promo.start_date }}" class="form-control"></td>
+            <td><input type="number" name="days" value="{{ promo.days }}" class="form-control"></td>
+            <td><input type="checkbox" name="active" {% if promo.active %}checked{% endif %}></td>
+            <td>
+              <div id="room-list-{{ promo.id }}" class="room-list">
+                {% for room in rooms %}
+                  <div class="form-check room-item" style="display: none;">
+                    <input type="checkbox" name="rooms" value="{{ room.id }}" class="form-check-input"
+                           {% if promo.id in promo_room_ids and room.id in promo_room_ids[promo.id] %}checked{% endif %}>
+                    <label class="form-check-label">{{ room.name }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+              <button type="button" class="btn btn-edit btn-sm mt-2" onclick="toggleRooms('{{ promo.id }}')">ดูเพิ่ม</button>
+            </td>
+            <td>
+              <button type="submit" class="btn btn-edit btn-sm">บันทึก</button>
+          </form>
+              <form action="{{ url_for('delete_promotion', promo_id=promo.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-delete btn-sm">ลบ</button>
+              </form>
+            </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+{% endblock main %}

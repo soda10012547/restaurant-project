@@ -1,0 +1,61 @@
+{% extends "admin/dashboard.html" %}
+{% block main %}
+    <!-- ----------------- Reservation History ----------------- -->
+    <h3 class="mt-4">ประวัติการจอง</h3>
+    <div class="mb-3">
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>
+              <label style="font-weight: normal;">
+                <input type="checkbox" id="select-all-history" /> เลือกทั้งหมด
+              </label>
+            </th>
+            <th>ผู้ใช้</th>
+            <th>เบอร์โทร</th>
+            <th>วันที่</th>
+            <th>เวลา</th>
+            <th>ผู้ใหญ่</th>
+            <th>เด็ก</th>
+            <th>รวม</th>
+            <th>โน้ต</th>
+            <th>ห้อง</th>
+            <th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for reserv in reservations %}
+            {% if reserv.status in ['Completed', 'Cancelled'] %}
+              <tr>
+                <td><input type="checkbox" name="reserv_ids" value="{{ reserv.id }}" form="admin-history-delete-form"></td>
+                <td>{{ reserv.user.fullname if reserv.user else '-' }}</td>
+                <td>{{ reserv.user.mobile if reserv.user and reserv.user.mobile else '-' }}</td>
+                <td>{{ reserv.date_reserv or '-' }}</td>
+                <td>{{ reserv.time_reserv or '-' }}</td>
+                <td>{{ reserv.adults or 0 }}</td>
+                <td>{{ reserv.children or 0 }}</td>
+                <td>{{ (reserv.adults or 0) + (reserv.children or 0) }}</td>
+                <td>{{ reserv.note or '-' }}</td>
+                <td>{{ reserv.room.name if reserv.room else '-' }}</td>
+                <td>
+                  {% if reserv.status == 'Completed' %}
+                    <span class="badge bg-primary">เสร็จสิ้น</span>
+                  {% else %}
+                    <span class="badge bg-danger">ยกเลิกแล้ว</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- ✅ ฟอร์มลบประวัติ (ฝั่งแอดมินเท่านั้น, ไม่ลบฐานข้อมูลจริง) -->
+      <form id="admin-history-delete-form"
+            action="{{ url_for('admin_delete_reservations') }}"
+            method="POST"
+            onsubmit="return confirm('คุณแน่ใจที่จะลบประวัติที่เลือก? การลบนี้จะมีผลเฉพาะในฝั่งแอดมินเท่านั้น');">
+        <button type="submit" class="btn btn-delete mt-2">ลบประวัติที่เลือก</button>
+      </form>
+    </div>
+{% endblock main %}

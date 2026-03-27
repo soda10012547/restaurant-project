@@ -1,0 +1,448 @@
+{
+  "1": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-15T13:03:23.645806",
+    "status_updated_at": "2025-10-16T21:40:11.032334",
+    "archived_at": "2025-10-16T21:40:11.032334",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "2": {
+    "status": "Cancelled",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-15T13:03:50.494369",
+    "status_updated_at": "2025-10-15T13:38:51.443621",
+    "cancel_requested_at": "2025-10-15T13:33:18.398258",
+    "archived_at": "2025-10-15T13:38:51.443621",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "3": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-16T22:46:16.330756",
+    "status_updated_at": "2025-10-18T21:12:32.080561",
+    "archived_at": "2025-10-18T21:12:32.080561",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "4": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 0,
+    "created_at": "2025-10-18T21:13:30.594413",
+    "status_updated_at": "2025-10-19T20:53:55.334248",
+    "archived_at": "2025-10-19T20:53:55.334248",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "5": {
+    "status": "Completed",
+    "adults": 10,
+    "children": 0,
+    "created_at": "2025-10-18T21:14:22.724578",
+    "status_updated_at": "2025-10-19T20:53:55.334248",
+    "archived_at": "2025-10-19T20:53:55.334248",
+    "archived_by_admin": true,
+    "archived_by_user": false
+  },
+  "6": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-18T21:16:22.562633",
+    "status_updated_at": "2025-10-19T20:53:55.334248",
+    "archived_at": "2025-10-19T20:53:55.334248",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "7": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-19T20:55:04.889251",
+    "status_updated_at": "2025-10-19T21:30:03.539429",
+    "archived_at": "2025-10-19T21:30:03.539429",
+    "archived_by_admin": true,
+    "archived_by_user": false
+  },
+  "8": {
+    "status": "Cancelled",
+    "adults": 6,
+    "children": 2,
+    "created_at": "2025-10-19T21:29:46.022737",
+    "status_updated_at": "2025-10-20T10:00:35.765523",
+    "cancel_requested_at": "2025-10-19T21:31:58.183551",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "9": {
+    "status": "Cancelled",
+    "adults": 8,
+    "children": 0,
+    "created_at": "2025-10-19T21:30:40.726211",
+    "status_updated_at": "2025-10-20T10:00:35.765523",
+    "cancel_requested_at": "2025-10-19T21:31:55.613620",
+    "archived_by_admin": true,
+    "archived_by_user": false
+  },
+  "10": {
+    "status": "Cancelled",
+    "adults": 2,
+    "children": 0,
+    "created_at": "2025-10-19T21:31:25.265640",
+    "status_updated_at": "2025-10-20T10:00:35.765523",
+    "cancel_requested_at": "2025-10-19T21:31:52.638852",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "11": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 2,
+    "created_at": "2025-10-20T10:06:18.582149",
+    "status_updated_at": "2025-10-20T14:38:08.604266",
+    "archived_at": "2025-10-20T14:38:08.604266",
+    "archived_by_user": true,
+    "archived_by_admin": true
+  },
+  "12": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 3,
+    "created_at": "2025-10-20T22:20:33.244529",
+    "status_updated_at": "2025-10-21T22:57:59.642300",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-21T22:57:59.642300"
+  },
+  "13": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-20T22:21:03.965998",
+    "status_updated_at": "2025-10-21T22:57:59.642300",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-21T22:57:59.642300"
+  },
+  "14": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 0,
+    "created_at": "2025-10-20T22:21:32.382594",
+    "status_updated_at": "2025-10-21T22:57:59.642300",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-21T22:57:59.642300"
+  },
+  "15": {
+    "status": "Cancelled",
+    "adults": 13,
+    "children": 0,
+    "created_at": "2025-10-21T22:59:04.793463",
+    "status_updated_at": "2025-10-21T23:14:19.822050",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-21T23:11:17.903735",
+    "archived_at": "2025-10-21T23:14:19.822050"
+  },
+  "16": {
+    "status": "Cancelled",
+    "adults": 15,
+    "children": 2,
+    "created_at": "2025-10-21T22:59:35.441008",
+    "status_updated_at": "2025-10-21T23:14:19.822050",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-21T23:11:15.385615",
+    "archived_at": "2025-10-21T23:14:19.822050"
+  },
+  "17": {
+    "status": "Cancelled",
+    "adults": 37,
+    "children": 6,
+    "created_at": "2025-10-21T23:00:28.437390",
+    "status_updated_at": "2025-10-21T23:15:15.348850",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-21T23:11:21.026354",
+    "archived_at": "2025-10-21T23:15:15.348850"
+  },
+  "18": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-22T15:57:29.404722",
+    "status_updated_at": "2025-10-22T22:08:19.611760",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-22T22:08:19.611760"
+  },
+  "19": {
+    "status": "Completed",
+    "adults": 10,
+    "children": 3,
+    "created_at": "2025-10-22T15:57:50.214037",
+    "status_updated_at": "2025-10-22T22:08:19.611760",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-22T22:08:19.611760"
+  },
+  "20": {
+    "status": "Completed",
+    "adults": 5,
+    "children": 2,
+    "created_at": "2025-10-22T15:58:23.607563",
+    "status_updated_at": "2025-10-22T22:08:19.611760",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-22T22:08:19.611760"
+  },
+  "21": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-25T11:25:41.509283",
+    "status_updated_at": "2025-10-25T16:52:16.058787",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-25T16:52:16.058787"
+  },
+  "22": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-25T11:27:11.285795",
+    "status_updated_at": "2025-10-25T16:52:16.058787",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-25T16:52:16.058787"
+  },
+  "23": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-27T20:52:32.321792",
+    "status_updated_at": "2025-10-28T17:30:53.154638",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-28T17:30:53.154638"
+  },
+  "24": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-27T21:00:05.211599",
+    "status_updated_at": "2025-10-28T17:30:53.154638",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-28T17:30:53.154638"
+  },
+  "25": {
+    "status": "Completed",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-30T13:08:10.489278",
+    "status_updated_at": "2025-10-31T00:07:49.302355",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T00:07:49.302355"
+  },
+  "26": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 2,
+    "created_at": "2025-10-30T13:50:06.730491",
+    "status_updated_at": "2025-10-31T00:07:49.302355",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T00:07:49.302355"
+  },
+  "27": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 1,
+    "created_at": "2025-10-31T19:17:38.028671",
+    "status_updated_at": "2025-10-31T19:18:00.389887",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T19:18:00.389887"
+  },
+  "28": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-31T19:18:57.126900",
+    "status_updated_at": "2025-10-31T19:19:03.418979",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T19:19:03.418979"
+  },
+  "29": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-31T20:42:24.505879",
+    "status_updated_at": "2025-10-31T20:54:32.281444",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T20:54:32.281444"
+  },
+  "30": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-31T21:57:57.147128",
+    "status_updated_at": "2025-10-31T22:00:11.651706",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "archived_at": "2025-10-31T22:00:11.651706"
+  },
+  "31": {
+    "status": "Cancelled",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-10-31T22:02:52.840511",
+    "status_updated_at": "2025-10-31T22:05:43.115595",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-31T22:05:43.089113",
+    "archived_at": "2025-10-31T22:05:43.115595"
+  },
+  "32": {
+    "status": "Cancelled",
+    "adults": 6,
+    "children": 2,
+    "created_at": "2025-10-31T22:06:34.040251",
+    "status_updated_at": "2025-10-31T22:27:07.247357",
+    "archived_by_user": true,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-31T22:27:07.247357"
+  },
+  "33": {
+    "status": "Cancelled",
+    "adults": 7,
+    "children": 0,
+    "created_at": "2025-10-31T22:07:03.582626",
+    "status_updated_at": "2025-10-31T22:27:06.436213",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-31T22:27:06.436213"
+  },
+  "34": {
+    "status": "Cancelled",
+    "adults": 3,
+    "children": 1,
+    "created_at": "2025-10-31T22:07:44.785739",
+    "status_updated_at": "2025-10-31T22:27:05.681899",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-31T22:27:05.681899"
+  },
+  "35": {
+    "status": "Cancelled",
+    "adults": 5,
+    "children": 2,
+    "created_at": "2025-10-31T22:17:51.604761",
+    "status_updated_at": "2025-10-31T22:20:10.017259",
+    "archived_by_user": false,
+    "archived_by_admin": true,
+    "cancel_requested_at": "2025-10-31T22:20:09.987863",
+    "archived_at": "2025-10-31T22:20:10.017259"
+  },
+  "36": {
+    "status": "Cancelled",
+    "adults": 6,
+    "children": 2,
+    "created_at": "2025-10-31T22:34:36.131137",
+    "status_updated_at": "2025-10-31T23:12:25.114806",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "cancel_requested_at": "2025-10-31T23:12:25.114806"
+  },
+  "37": {
+    "status": "Cancelled",
+    "adults": 7,
+    "children": 0,
+    "created_at": "2025-10-31T22:35:58.911553",
+    "status_updated_at": "2025-10-31T23:12:24.660386",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "cancel_requested_at": "2025-10-31T23:12:24.660386"
+  },
+  "38": {
+    "status": "Cancelled",
+    "adults": 45,
+    "children": 2,
+    "created_at": "2025-10-31T23:07:29.071486",
+    "status_updated_at": "2025-10-31T23:12:24.139726",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "cancel_requested_at": "2025-10-31T23:12:24.139726"
+  },
+  "39": {
+    "status": "Cancelled",
+    "adults": 4,
+    "children": 1,
+    "created_at": "2025-10-31T23:08:28.715879",
+    "status_updated_at": "2025-10-31T23:12:23.592917",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "cancel_requested_at": "2025-10-31T23:12:23.592917"
+  },
+  "40": {
+    "status": "Cancelled",
+    "adults": 4,
+    "children": 2,
+    "created_at": "2025-10-31T23:11:17.965828",
+    "status_updated_at": "2025-10-31T23:12:22.767441",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "cancel_requested_at": "2025-10-31T23:12:22.767441"
+  },
+  "41": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 3,
+    "created_at": "2025-11-01T20:01:53.673607",
+    "status_updated_at": "2025-11-04T21:28:08.870507",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "archived_at": "2025-11-04T21:28:08.870507"
+  },
+  "42": {
+    "status": "Completed",
+    "adults": 3,
+    "children": 1,
+    "created_at": "2025-11-06T15:49:58.244239",
+    "status_updated_at": "2025-11-07T14:35:50.169451",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "archived_at": "2025-11-07T14:35:50.169451"
+  },
+  "43": {
+    "status": "Completed",
+    "adults": 36,
+    "children": 5,
+    "created_at": "2025-11-06T16:46:30.012579",
+    "status_updated_at": "2025-12-10T16:29:22.316846",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "archived_at": "2025-12-10T16:29:22.316846"
+  },
+  "44": {
+    "status": "Completed",
+    "adults": 2,
+    "children": 2,
+    "created_at": "2025-11-07T14:36:14.116961",
+    "status_updated_at": "2025-11-07T23:27:55.112921",
+    "archived_by_user": false,
+    "archived_by_admin": false,
+    "archived_at": "2025-11-07T23:27:55.112921"
+  }
+}
